@@ -14,7 +14,7 @@ let activo = true;
 console.log(usuario);
 console.log(typeof edad);`,
 
-    codigoExplicacion:"Creamos variables con distintos tipos y comprobamos su tipo con typeof.",
+    codigoExplicacion:"Tenemos diferentes variables con distintos tipos y se comprueba su tipo con typeof.",
     demo: "variables",
     interpretacion:"Las variables permiten guardar información para usarla más adelante dentro del programa"
   },
@@ -32,7 +32,7 @@ console.log(a + b);
 console.log(a % b);
 console.log(a > b && b > 0);`,
 
-    codigoExplicacion:"Realiza operaciones matemáticas y lógicas básicas.",
+    codigoExplicacion:"El codigo realiza operaciones matemáticas y lógicas básicas.",
     demo: "operadores",
     interpretacion:"Los operadores sirven para hacer cálculos y comparar valores en JavaScript."
   },
@@ -51,7 +51,7 @@ if (nota >= 5) {
   console.log("Suspenso");
 }`,
 
-    codigoExplicacion: "Evalúa la nota y muestra un resultado distinto.",
+    codigoExplicacion: "El código evalúa la nota y muestra un resultado distinto.",
     demo: "condicionales",
     interpretacion: "Los condicionales permiten que el programa tome decisiones según una condición"
   },
@@ -85,7 +85,7 @@ tareas.push("repasar");
 
 console.log(tareas);`,
 
-    codigoExplicacion: "Añade un elemento a la lista y la muestra.",
+    codigoExplicacion: "El código añade un elemento a la lista y la muestra.",
     demo: "arrays",
     interpretacion: "Los arrays se usan para guardar varios datos dentro de una misma variable"
   },
@@ -102,7 +102,7 @@ console.log(tareas);`,
 
 console.log(saludar("Ana"));`,
 
-    codigoExplicacion:"La función recibe un nombre y devuelve un saludo.",
+    codigoExplicacion:"El código llama a la función y muestra el saludo devuelto.",
     demo: "funciones",
     interpretacion: "Las funciones permiten reutilizar código y mantener el programa más organizado"
   },
@@ -117,7 +117,7 @@ console.log(saludar("Ana"));`,
 
 titulo.innerHTML = "Nuevo texto";`,
 
-    codigoExplicacion: "Cambia el contenido de un elemento HTML.",
+    codigoExplicacion: "El código cambia el contenido de un elemento HTML.",
     demo: "dom",
     interpretacion: "El DOM permite modificar elementos de la página web usando JavaScript"
   },
@@ -132,7 +132,7 @@ titulo.innerHTML = "Nuevo texto";`,
   console.log("Click detectado");
 });`,
 
-    codigoExplicacion: "Detecta un clic en la página.",
+    codigoExplicacion: "El código detecta un clic en la página.",
     demo: "eventos",
     interpretacion: "Los eventos detectan acciones del usuario como clicks o teclas pulsadas."
   },
@@ -146,7 +146,7 @@ titulo.innerHTML = "Nuevo texto";`,
     codigo: `console.log(Math.floor(4.8));
 console.log(Math.abs(-10));`,
 
-    codigoExplicacion: "Redondea números y obtiene valores absolutos.",
+    codigoExplicacion: "El código redondea números y obtiene valores absolutos.",
     demo: "math",
     interpretacion: "Math incluye funciones matemáticas útiles para cálculos y operaciones numéricas"
   },
@@ -161,7 +161,7 @@ console.log(Math.abs(-10));`,
 
 console.log(texto.toUpperCase());`,
 
-    codigoExplicacion: "Convierte el texto a mayúsculas.",
+    codigoExplicacion: "El código convierte el texto a mayúsculas.",
     demo: "strings",
     interpretacion: "Los strings permiten trabajar y modificar texto dentro del programa"
   },
@@ -176,7 +176,7 @@ console.log(texto.toUpperCase());`,
 
 console.log(hoy.toLocaleDateString());`,
 
-    codigoExplicacion: "Muestra la fecha actual formateada.",
+    codigoExplicacion: "El código muestra la fecha actual formateada.",
     demo: "fechas",
     interpretacion: "Las fechas sirven para trabajar con tiempo, calendarios y datos temporales"
   },
@@ -189,7 +189,7 @@ console.log(hoy.toLocaleDateString());`,
     grupo: "dom",
     codigo: `let valor = document.getElementById("input").value;`,
 
-    codigoExplicacion: "Obtiene el valor de un input.",
+    codigoExplicacion: "El código obtiene el valor de un input.",
     demo: "formularios",
     interpretacion: "Los formularios permiten recoger información escrita por el usuario"
   },
@@ -201,7 +201,7 @@ console.log(hoy.toLocaleDateString());`,
     titulo: "Errores típicos",
     grupo: "utiles",
     codigo: `throw new Error("Error de ejemplo");`,
-    codigoExplicacion: "Provoca un error controlado.",
+    codigoExplicacion: "El código provoca un error controlado.",
     demo: "errores",
     interpretacion: "Permiten detectar y entender problemas en el código  para poder corregirlos"
   }
@@ -441,29 +441,27 @@ function prepararDemo(tipo) {
 
 
 // --------------------------------------------------------------
-//En esta funcion se ejecuta el codigo necesario para realizar cada demo dependiendo del tema(tipo) 
+// En esta funcion se ejecuta el codigo necesario para realizar cada demo dependiendo del tema(tipo) 
 function ejecutarDemo(tipo) {
 
   const r = document.getElementById("demoResult");
 
-  // Reseto a 0 de los estilos del resultado 
+  // Reseteo de los estilos del resultado 
   r.style.color = "";
   r.style.background = "";
   r.style.padding = "";
 
-  const get = id => document.getElementById(id)?.value; // constante para no tener que escribir esto cada vez que quiera obtener el valor de un input
+  const get = id => document.getElementById(id)?.value; // constante para no tener que escribir esto cada vez
 
   // VARIABLES ------------------------------------------------------------
   if (tipo === "variables") {
-
     const nombre = get("demoNombre") || "";
     const edad = Number(get("demoEdad"));
-    r.innerHTML =`Nombre: ${nombre} - Edad: ${edad} (tipo: ${typeof edad})`;
+    r.innerHTML = `Nombre: ${nombre} - Edad: ${edad} (tipo: ${typeof edad})`;
   }
 
   // OPERADORES ------------------------------------------------------------
   if (tipo === "operadores") {
-
     const a = Number(get("a"));
     const b = Number(get("b"));
 
@@ -473,33 +471,25 @@ function ejecutarDemo(tipo) {
     `;
   }
 
-
   // CONDICIONALES ------------------------------------------------------------
   if (tipo === "condicionales") {
-
     const n = Number(get("notaDemo"));
     let resultado;
 
     if (n >= 9) {
       resultado = "Excelente";
-    }
-    else if (n >= 7) {
+    } else if (n >= 7) {
       resultado = "Notable";
-    }
-    else if (n >= 5) {
+    } else if (n >= 5) {
       resultado = "Aprobado";
-    }
-    else {
+    } else {
       resultado = "Suspenso";
     }
-    r.innerHTML =
-      `${resultado}`;
+    r.innerHTML = `${resultado}`;
   }
-
 
   // BUCLES------------------------------------------------------------
   if (tipo === "bucles") {
-
     const palabras = get("palabras");
     const arr = palabras ? palabras.split(",") : [];
     let html = "<ul>";
@@ -510,54 +500,54 @@ function ejecutarDemo(tipo) {
     html += "</ul>";
     r.innerHTML = html;
   }
-
  
   // ARRAYS ------------------------------------------------------------ 
   if (tipo === "arrays") {
-
     const item = get("itemArray");
     if (item) {
       listaDemo.push(item);
       document.getElementById("itemArray").value = "";
     }
-
     r.innerHTML = `Array actual: [${listaDemo.join(", ")}]<br>`;
   }
 
   // FUNCIONES ------------------------------------------------------------
-  if (tipoDemo === "funciones") {
-
-  const nombre = obtenerValor("nombreFuncion") || "";
-  function saludar(nombre) {
-    return "Hola " + nombre;
+  // ¡Corregido! Ahora usa 'tipo', 'get' y 'r'
+  if (tipo === "funciones") {
+    const nombre = get("nombreFuncion") || "";
+    function saludar(nombre) {
+      return "Hola " + nombre;
+    }
+    r.innerHTML = saludar(nombre);
   }
-  resultadoDemo.innerHTML = saludar(nombre);
-}
-
   
-  // DOM ------------------------------------------------------------
-   if (tipo === "dom") {
+  // EVENTOS ------------------------------------------------------------
+  // ¡Añadido! Por si pulsan el botón en vez de teclear
+  if (tipo === "eventos") {
+    r.innerHTML = "¡Prueba a escribir directamente dentro del cuadro de texto superior!";
+  }
 
+  // DOM ------------------------------------------------------------
+  if (tipo === "dom") {
     const nombre = get("nombreDom") || "";
     r.innerHTML = `<h2 style="color:#007bff; font-size: 1.5rem; font-style:italic;"> ${nombre}</h2>`;
     r.style.padding = "20px";
   }
 
   // MATH ------------------------------------------------------------
+  // ¡Ahora sí se ejecuta!
   if (tipo === "math") {
-
     const n = Number(get("numMath"));
 
     r.innerHTML = `
-      parte entera:${Math.floor(n)}<br>
-      redondeo:${Math.round(n)}<br>
-      valor absoluto:${Math.abs(n)}
+      parte entera: ${Math.floor(n)}<br>
+      redondeo: ${Math.round(n)}<br>
+      valor absoluto: ${Math.abs(n)}
     `;
   }
 
   // STRINGS ------------------------------------------------------------
   if (tipo === "strings") {
-
     const t = get("textoString") || "";
 
     r.innerHTML = `
@@ -569,7 +559,6 @@ function ejecutarDemo(tipo) {
 
   // FECHAS ------------------------------------------------------------
   if (tipo === "fechas") {
-
     const f = get("fechaInput");
     const fecha = f ? new Date(f) : new Date();
 
@@ -583,18 +572,15 @@ function ejecutarDemo(tipo) {
 
   // FORMULARIOS ------------------------------------------------------------
   if (tipo === "formularios") {
-
     const valor = get("campoForm");
-      r.innerHTML = "Validación correcta";
-      r.style.color = "green";
+    r.innerHTML = "Validación correcta";
+    r.style.color = "green";
   }
 
   // ERRORES ------------------------------------------------------------
   if (tipo === "errores") {
-
     try {
       throw new Error("Error de ejemplo");
-
     } catch (error) {
       r.innerHTML = `Error: ${error.message}`;
       r.style.color = "red";
